@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 using System.Xml.Linq;
 using static System.Net.Mime.MediaTypeNames;
 
-namespace WpfApp1
+namespace WpfApp2
 {
     public partial class MainWindow : Window
     {
@@ -26,48 +26,56 @@ namespace WpfApp1
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            int[,] a = new int[3, 3];
+            double[,] b = new double[10, 10];
             Random rand = new Random();
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 10; i++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int j = 0; j < 10; j++)
                 {
-                    a[i, j] = rand.Next(-10, 11);
+                    b[i, j] = rand.Next(-5, 6);
+                }
+            }
+
+            double s = 0;
+            for (int i = 0; i < 10; i++)
+            {
+                s += b[i, i];
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                for (int j = 0; j < 10; j++)
+                {
+                    if (s > 10)
+                    {
+                        b[i, j] = b[i, j] + 13.5;
+                    }
+                    else
+                    {
+                        b[i, j] = b[i, j] * b[i, j] - 1.5;
+                    }
                 }
             }
 
             DataTable dt = new DataTable();
-            for (int j = 0; j < 3; j++)
+            for (int j = 0; j < 10; j++)
             {
-                dt.Columns.Add(j.ToString(), typeof(int));
+                dt.Columns.Add(j.ToString(), typeof(double));
             }
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 10; i++)
             {
                 DataRow row = dt.NewRow();
-                for (int j = 0; j < 3; j++)
+                for (int j = 0; j < 10; j++)
                 {
-                    row[j] = a[i, j];
+                    row[j] = b[i, j];
                 }
                 dt.Rows.Add(row);
             }
+
             dataGrid1.ItemsSource = dt.DefaultView;
-
-            int sumRow2 = 0;
-            for (int j = 0; j < 3; j++)
-            {
-                sumRow2 += a[1, j];
-            }
-
-            int prodCol1 = 1;
-            for (int i = 0; i < 3; i++)
-            {
-                prodCol1 *= a[i, 0];
-            }
-
-            textBoxSum.Text = sumRow2.ToString();
-            textBoxProd.Text = prodCol1.ToString();
+            textBoxSum.Text = s.ToString();
         }
     }
 }
