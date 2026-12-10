@@ -1,0 +1,98 @@
+﻿<Window x:Class="WpfApp3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp3"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    
+    <Grid Margin="20">
+
+            <StackPanel x:Name="LoginPanel" VerticalAlignment="Center" Width="250">
+                <TextBlock Text="Логин:"/>
+                <TextBox x:Name="LoginBox" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Пароль:"/>
+                <PasswordBox x:Name="PasswordBox" Margin="0,5,0,15"/>
+                
+
+                <Button Content="Войти" Height="30" Click="LoginButton_Click"/>
+            <TextBlock Foreground="Gray" FontSize="11" Margin="0,12,0,0" HorizontalAlignment="Center" TextAlignment="Center">
+                <Run Text="данные для входа:" FontWeight="SemiBold"/>
+            <LineBreak/>
+                <Run Text="клиент: логин client, пароль 123"/>
+            <LineBreak/>
+    <Run Text="сотрудник: логин emp, пароль 123"/>
+            </TextBlock>
+
+        </StackPanel>
+
+            <StackPanel x:Name="ClientPanel" Visibility="Collapsed">
+                <TextBlock x:Name="ClientWelcomeText" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock Text="Доступные книги (перечень):" Margin="0,0,0,5"/>
+
+                <ListBox x:Name="BooksListBox" Height="190">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                            <Run Text="{Binding Title}" FontWeight="Bold"/>
+                            <Run Text=" — "/>
+                            <Run Text="{Binding Author}"/>
+                            <Run Text=" ("/>
+                            <Run Text="{Binding Count}"/>
+                            <Run Text=" шт.)"/>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="Обновить" Width="100" Margin="0,0,10,0" Click="RefreshClientBooks_Click"/>
+                    <Button Content="Выйти" Width="100" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="EmployeePanel" Visibility="Collapsed">
+                <TextBlock x:Name="EmployeeWelcomeText" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock Text="Каталог книг (таблица):" Margin="0,0,0,5"/>
+
+                <DataGrid x:Name="BooksDataGrid" Height="190" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="*"/>
+                        <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="60"/>
+                        <DataGridTextColumn Header="В наличии" Binding="{Binding Count}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="Добавить" Width="90" Margin="0,0,10,0" Click="AddBookPage_Click"/>
+                    <Button Content="Редактировать" Width="100" Margin="0,0,10,0" Click="EditBookPage_Click"/>
+                    <Button Content="Выйти" Width="90" Click="LogoutButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="BookFormPanel" Visibility="Collapsed" VerticalAlignment="Center" Width="300">
+                <TextBlock x:Name="FormTitleText" FontSize="16" FontWeight="Bold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Название:"/>
+                <TextBox x:Name="TitleBox" Margin="0,3,0,8"/>
+
+                <TextBlock Text="Автор:"/>
+                <TextBox x:Name="AuthorBox" Margin="0,3,0,8"/>
+
+                <TextBlock Text="Год издания:"/>
+                <TextBox x:Name="YearBox" Margin="0,3,0,8"/>
+
+                <TextBlock Text="Количество:"/>
+                <TextBox x:Name="CountBox" Margin="0,3,0,15"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Content="Сохранить" Width="100" Margin="0,0,10,0" Click="SaveBook_Click"/>
+                    <Button Content="Отмена" Width="100" Click="CancelBookForm_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+        </Grid>
+    </Window>
