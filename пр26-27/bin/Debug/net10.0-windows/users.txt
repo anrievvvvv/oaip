@@ -1,0 +1,4 @@
+client|123|Иванов Иван|Client|ЧБ-001
+emp|123|Петрова Анна|Employee|Отдел выдачи литературы
+ksd|ksd|ksd|Client|03
+anr|cas|fio|Client|04
